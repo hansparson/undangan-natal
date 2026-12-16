@@ -299,3 +299,180 @@ export function FlyingReindeer() {
     </div>
   );
 }
+
+export function ChristmasBells() {
+  return (
+    <div className="flex justify-center" aria-hidden="true">
+      <svg
+        width="64"
+        height="52"
+        viewBox="0 0 64 52"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="animate-bell-ring drop-shadow-[0_4px_12px_rgba(242,202,80,0.4)]"
+      >
+        {/* Left Golden Bell */}
+        <g transform="rotate(-16 24 14)">
+          <path
+            d="M16 14 C16 9, 28 9, 28 14 L32 33 C33 36, 11 36, 12 33 Z"
+            fill="url(#bellGold)"
+            stroke="#FFE088"
+            strokeWidth="1.1"
+          />
+          <circle cx="22" cy="36.5" r="3" fill="#B4831D" />
+        </g>
+
+        {/* Right Golden Bell */}
+        <g transform="rotate(16 40 14)">
+          <path
+            d="M36 14 C36 9, 48 9, 48 14 L52 33 C53 36, 31 36, 32 33 Z"
+            fill="url(#bellGold)"
+            stroke="#FFE088"
+            strokeWidth="1.1"
+          />
+          <circle cx="42" cy="36.5" r="3" fill="#B4831D" />
+        </g>
+
+        {/* Evergreen Holly Leaves behind bow */}
+        <path d="M26 12 C20 6, 12 8, 10 14 C15 16, 22 16, 26 12 Z" fill="#15803D" />
+        <path d="M38 12 C44 6, 52 8, 54 14 C49 16, 42 16, 38 12 Z" fill="#15803D" />
+
+        {/* Crimson Ribbon Bow */}
+        <path
+          d="M32 13 C26 6, 19 8, 21 15 C23 18, 28 17, 32 14 Z"
+          fill="#E11D48"
+          stroke="#FDA4AF"
+          strokeWidth="0.7"
+        />
+        <path
+          d="M32 13 C38 6, 45 8, 43 15 C41 18, 36 17, 32 14 Z"
+          fill="#E11D48"
+          stroke="#FDA4AF"
+          strokeWidth="0.7"
+        />
+        <circle cx="32" cy="13.5" r="3.4" fill="#BE123C" stroke="#FFE088" strokeWidth="0.9" />
+
+        <defs>
+          <linearGradient id="bellGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FFF0B8" />
+            <stop offset="50%" stopColor="#E5B942" />
+            <stop offset="100%" stopColor="#9A6F14" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  );
+}
+
+export function FloatingSnowflakes() {
+  const flakes = [
+    { left: "6%", size: 16, delay: "0s", duration: "15s" },
+    { left: "18%", size: 12, delay: "4s", duration: "19s" },
+    { left: "82%", size: 15, delay: "2s", duration: "17s" },
+    { left: "92%", size: 13, delay: "7s", duration: "14s" },
+    { left: "50%", size: 11, delay: "9s", duration: "21s" },
+    { left: "72%", size: 14, delay: "11s", duration: "18s" },
+  ];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+    >
+      {flakes.map((f, idx) => (
+        <svg
+          key={idx}
+          width={f.size}
+          height={f.size}
+          viewBox="0 0 24 24"
+          fill="none"
+          className="animate-snowflake-drift absolute -top-6 text-[#FFE088]/70"
+          style={{
+            left: f.left,
+            animationDelay: f.delay,
+            animationDuration: f.duration,
+          }}
+        >
+          <path
+            d="M12 2V22M2 12H22M4.93 4.93L19.07 19.07M19.07 4.93L4.93 19.07"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <circle cx="12" cy="12" r="2" fill="#FFF8F0" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+export function FestiveFooterScene() {
+  return (
+    <div className="mx-auto w-full max-w-[340px] pt-2" aria-hidden="true">
+      <svg
+        viewBox="0 0 340 84"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-auto drop-shadow-[0_4px_16px_rgba(242,202,80,0.22)]"
+      >
+        {/* Soft golden snow hill */}
+        <path
+          d="M 10 78 Q 170 58 330 78"
+          stroke="rgba(212, 175, 55, 0.45)"
+          strokeWidth="1.4"
+          fill="none"
+        />
+
+        {/* Left Christmas Pine Tree */}
+        <g transform="translate(46, 18)">
+          <polygon points="24,0 6,28 42,28" fill="#14532D" stroke="#D4AF37" strokeWidth="0.9" />
+          <polygon points="24,14 2,44 46,44" fill="#166534" stroke="#D4AF37" strokeWidth="0.9" />
+          <rect x="20" y="44" width="8" height="10" rx="1" fill="#78350F" />
+          <circle cx="24" cy="0" r="3" fill="#FFE088" />
+          <circle cx="18" cy="24" r="2" fill="#FF5E6C" />
+          <circle cx="30" cy="34" r="2" fill="#F2CA50" />
+          <circle cx="15" cy="38" r="1.8" fill="#FFF8F0" />
+        </g>
+
+        {/* Center Tall Christmas Pine Tree */}
+        <g transform="translate(142, 6)">
+          <polygon points="28,0 10,26 46,26" fill="#14532D" stroke="#F2CA50" strokeWidth="1" />
+          <polygon points="28,14 6,42 50,42" fill="#166534" stroke="#F2CA50" strokeWidth="1" />
+          <polygon points="28,28 2,58 54,58" fill="#15803D" stroke="#F2CA50" strokeWidth="1" />
+          <rect x="23" y="58" width="10" height="10" rx="1" fill="#78350F" />
+          {/* Star on top */}
+          <path
+            d="M28 -6 L30 -1 L35 0 L30 2 L28 7 L26 2 L21 0 L26 -1 Z"
+            fill="#FFE088"
+          />
+          <circle cx="22" cy="22" r="2.2" fill="#FF5E6C" />
+          <circle cx="35" cy="34" r="2.2" fill="#FFE088" />
+          <circle cx="19" cy="46" r="2.2" fill="#FFF8F0" />
+          <circle cx="38" cy="50" r="2.2" fill="#FF5E6C" />
+        </g>
+
+        {/* Wrapped Christmas Gifts */}
+        <g transform="translate(114, 54)">
+          <rect x="0" y="4" width="18" height="16" rx="2" fill="#BE123C" stroke="#FFE088" strokeWidth="1" />
+          <line x1="9" y1="4" x2="9" y2="20" stroke="#F2CA50" strokeWidth="2" />
+          <line x1="0" y1="12" x2="18" y2="12" stroke="#F2CA50" strokeWidth="2" />
+        </g>
+        <g transform="translate(206, 56)">
+          <rect x="0" y="2" width="16" height="14" rx="2" fill="#D4AF37" stroke="#FFF8F0" strokeWidth="0.9" />
+          <line x1="8" y1="2" x2="8" y2="16" stroke="#9F1239" strokeWidth="2" />
+          <line x1="0" y1="9" x2="16" y2="9" stroke="#9F1239" strokeWidth="2" />
+        </g>
+
+        {/* Right Christmas Pine Tree */}
+        <g transform="translate(248, 22)">
+          <polygon points="22,0 6,26 38,26" fill="#14532D" stroke="#D4AF37" strokeWidth="0.9" />
+          <polygon points="22,12 2,40 42,40" fill="#166534" stroke="#D4AF37" strokeWidth="0.9" />
+          <rect x="18" y="40" width="8" height="9" rx="1" fill="#78350F" />
+          <circle cx="22" cy="0" r="2.8" fill="#FFE088" />
+          <circle cx="16" cy="22" r="2" fill="#F2CA50" />
+          <circle cx="28" cy="32" r="2" fill="#FF5E6C" />
+        </g>
+      </svg>
+    </div>
+  );
+}

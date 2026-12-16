@@ -15,7 +15,10 @@ import {
 } from "lucide-react";
 import { EVENT_CONFIG } from "@/config/event";
 import {
+  ChristmasBells,
   ChristmasStringLights,
+  FestiveFooterScene,
+  FloatingSnowflakes,
   FlyingReindeer,
   HangingOrnaments,
   HollyDivider,
@@ -77,9 +80,10 @@ export default function InvitationClient() {
       {/* Interactive Scroll-Driven 3D Three.js Background */}
       <ChristmasScene isOpened={isOpened} storyPulse={storyPulse} />
 
-      {/* Festive Christmas Lights, Swaying Hanging Ornaments & Flying Reindeer */}
+      {/* Festive Christmas Lights, Swaying Hanging Ornaments, Snowflakes & Flying Reindeer */}
       <ChristmasStringLights belowHeader={isOpened} />
       <HangingOrnaments belowHeader={isOpened} />
+      <FloatingSnowflakes />
       <FlyingReindeer />
 
       {/* ===================================================================== */}
@@ -221,6 +225,7 @@ export default function InvitationClient() {
                   src={EVENT_CONFIG.nativityImageUrl}
                   alt="Ilustrasi Bayi Yesus di Palungan"
                   fill
+                  unoptimized
                   sizes="(max-width: 460px) 100vw, 420px"
                   className="object-cover object-center"
                   priority
@@ -271,7 +276,8 @@ export default function InvitationClient() {
 
         {/* 2. TANGGAL MULAI & TIMER MUNDUR */}
         <section id="jadwal" className="scroll-mt-20 space-y-5">
-          <RevealOnScroll>
+          <RevealOnScroll className="space-y-3">
+            <ChristmasBells />
             <div className="rounded-2xl border border-[#D4AF37]/40 bg-[#4A0B16]/65 p-5 backdrop-blur-md shadow-[0_12px_32px_rgba(20,2,5,0.52)] space-y-3 text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F2CA50]">
                 Waktu Pelaksanaan
@@ -313,6 +319,7 @@ export default function InvitationClient() {
                   src={EVENT_CONFIG.pastor.photoUrl}
                   alt={EVENT_CONFIG.pastor.name}
                   fill
+                  unoptimized
                   sizes="176px"
                   className="object-cover object-top"
                   priority
@@ -408,10 +415,10 @@ export default function InvitationClient() {
         </section>
 
         {/* 5. FOOTER PENUTUP */}
-        <footer className="pt-4 pb-4 text-center space-y-3">
+        <footer className="pt-2 pb-4 text-center space-y-3">
           <RevealOnScroll>
-            <HollyDivider />
-            <p className="mt-4 font-serif text-2xl italic text-[#F2CA50]">
+            <FestiveFooterScene />
+            <p className="mt-3 font-serif text-2xl italic text-[#F2CA50]">
               Selamat Hari Natal {EVENT_CONFIG.year}
             </p>
             <p className="mt-2 text-xs text-[#F3DFC1]/85">

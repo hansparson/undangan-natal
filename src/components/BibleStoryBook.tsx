@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { BookOpen, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 
@@ -25,7 +25,7 @@ const STORY_CHAPTERS: StoryChapter[] = [
       "“Jangan takut, hai Maria, sebab engkau beroleh kasih karunia di hadapan Allah. Sesungguhnya engkau akan mengandung dan akan melahirkan seorang anak laki-laki dan hendaklah engkau menamai Dia Yesus.”",
     narrative:
       "Di kota kecil Nazaret, malaikat Gabriel membawa janji keselamatan yang telah dinantikan berabad-abad.",
-    imageUrl: "/images/kisah-malaikat.jpg",
+    imageUrl: "/images/kisah-malaikat.webp",
     imageAlt: "Malaikat Gabriel menyampaikan kabar sukacita kepada Maria",
   },
   {
@@ -37,7 +37,7 @@ const STORY_CHAPTERS: StoryChapter[] = [
       "“Demikian juga Yusuf pergi dari kota Nazaret di Galilea ke Yudea, ke kota Daud yang bernama Betlehem... bersama-sama dengan Maria, tunangannya, yang sedang mengandung.”",
     narrative:
       "Di bawah langit malam yang tenang, Yusuf dan Maria menempuh perjalanan jauh dalam ketaatan penuh iman.",
-    imageUrl: "/images/kisah-betlehem.jpg",
+    imageUrl: "/images/kisah-betlehem.webp",
     imageAlt: "Yusuf dan Maria dalam perjalanan menuju kota Betlehem",
   },
   {
@@ -49,7 +49,7 @@ const STORY_CHAPTERS: StoryChapter[] = [
       "“...ia melahirkan seorang anak laki-laki, anaknya yang sulung, lalu dibungkusnya dengan lampin dan dibaringkannya di dalam palungan, karena tidak ada tempat bagi mereka di rumah penginapan.”",
     narrative:
       "Sang Raja Damai hadir dengan kesederhanaan, membawa terang dan pengharapan yang menerangi seluruh dunia.",
-    imageUrl: "/images/bayi-yesus.jpg",
+    imageUrl: "/images/bayi-yesus.webp",
     imageAlt: "Bayi Yesus terbaring damai di dalam palungan",
   },
   {
@@ -61,7 +61,7 @@ const STORY_CHAPTERS: StoryChapter[] = [
       "“Kemuliaan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara manusia yang berkenan kepada-Nya.”",
     narrative:
       "Para gembala bersukacita mendengar pujian bala tentara sorga. Mari kita pun bersama-sama datang menyembah Dia di malam Natal ini.",
-    imageUrl: "/images/kisah-gembala.jpg",
+    imageUrl: "/images/kisah-gembala.webp",
     imageAlt: "Para gembala memandang cahaya malaikat di langit malam Betlehem",
   },
 ];
@@ -79,6 +79,14 @@ export default function BibleStoryBook({ onPageTurn }: BibleStoryBookProps) {
   const touchStartX = useRef<number | null>(null);
 
   const totalPages = STORY_CHAPTERS.length + 1; // Cover + 4 chapters
+
+  // Preload all lightweight WebP chapter illustrations on mount so page flips are instant
+  useEffect(() => {
+    STORY_CHAPTERS.forEach((chapter) => {
+      const img = new window.Image();
+      img.src = chapter.imageUrl;
+    });
+  }, []);
 
   const turnToPage = (nextIdx: number) => {
     if (nextIdx < 0 || nextIdx >= totalPages || nextIdx === pageIndex) return;
@@ -262,6 +270,8 @@ export default function BibleStoryBook({ onPageTurn }: BibleStoryBookProps) {
                       src={currentChapter.imageUrl}
                       alt={currentChapter.imageAlt}
                       fill
+                      unoptimized
+                      priority
                       sizes="(max-width: 420px) 90vw, 340px"
                       className="object-cover"
                     />

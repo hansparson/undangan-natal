@@ -11,7 +11,7 @@ export const EVENT_CONFIG = {
   bibleVerse: "Yohanes 1:5",
   bibleQuote:
     "Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya.",
-  nativityImageUrl: "/images/bayi-yesus.jpg",
+  nativityImageUrl: "/images/bayi-yesus.webp",
 
   // Format ISO dengan timezone WITA (+08:00 — Mamasa, Sulawesi Barat)
   startDateIso: "2026-12-25T17:00:00+08:00",
@@ -23,7 +23,7 @@ export const EVENT_CONFIG = {
   pastor: {
     name: "Pdt. Simon Taris, S.Th.",
     role: "Gembala Sidang",
-    photoUrl: "/images/pendeta.jpg",
+    photoUrl: "/images/pendeta.webp",
     // TODO: Sesuaikan kata sambutan pendeta jika sudah ada teks resmi
     greeting:
       "Dengan penuh sukacita dan kasih Kristus, kami mengundang Bapak/Ibu beserta seluruh keluarga untuk hadir bersama-sama merayakan kelahiran Sang Terang Dunia dalam ibadah perayaan Natal yang penuh damai dan pengharapan.",
