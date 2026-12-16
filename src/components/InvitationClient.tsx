@@ -317,13 +317,13 @@ export default function InvitationClient() {
               </p>
 
               {/* Arched Gold-Framed Pastor Portrait */}
-              <div className="relative mx-auto mt-5 h-56 w-44 overflow-hidden rounded-t-full rounded-b-2xl border-2 border-[#D4AF37]/75 bg-[#24050A] shadow-[0_0_32px_rgba(242,202,80,0.25)]">
+              <div className="relative mx-auto mt-5 h-64 w-52 overflow-hidden rounded-t-full rounded-b-2xl border-2 border-[#D4AF37]/75 bg-[#24050A] shadow-[0_0_32px_rgba(242,202,80,0.25)]">
                 <Image
                   src={EVENT_CONFIG.pastor.photoUrl}
                   alt={EVENT_CONFIG.pastor.name}
                   fill
                   unoptimized
-                  sizes="176px"
+                  sizes="208px"
                   className="object-cover object-top"
                   priority
                 />
