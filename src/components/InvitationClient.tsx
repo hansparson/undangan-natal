@@ -282,7 +282,10 @@ export default function InvitationClient() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F2CA50]">
                 Waktu Pelaksanaan
               </p>
-              <div className="flex flex-col items-center gap-1.5">
+              <p className="text-xs leading-relaxed text-[#FFF8F0]/85 px-1">
+                {EVENT_CONFIG.invitationIntro}
+              </p>
+              <div className="flex flex-col items-center gap-1.5 pt-1">
                 <div className="inline-flex items-center gap-2 text-base font-semibold text-[#FFF8F0]">
                   <Calendar className="h-4 w-4 text-[#F2CA50]" />
                   <span>{EVENT_CONFIG.displayDate}</span>
@@ -292,8 +295,8 @@ export default function InvitationClient() {
                   <span>{EVENT_CONFIG.displayTime}</span>
                 </div>
               </div>
-              <p className="pt-1 text-xs text-[#FFF8F0]/75">
-                Dress code: {EVENT_CONFIG.dressCode}
+              <p className="pt-1 text-xs font-medium text-[#FFE088]/90">
+                Tempat: {EVENT_CONFIG.location.venueName}
               </p>
             </div>
           </RevealOnScroll>
@@ -310,7 +313,7 @@ export default function InvitationClient() {
           <RevealOnScroll>
             <div className="rounded-3xl border border-[#D4AF37]/40 bg-[#4A0B16]/65 p-6 sm:p-7 text-center backdrop-blur-md shadow-[0_16px_40px_rgba(20,2,5,0.58)]">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2CA50]">
-                Sambutan Gembala
+                Mengetahui Ketua Jemaat
               </p>
 
               {/* Arched Gold-Framed Pastor Portrait */}
@@ -418,14 +421,14 @@ export default function InvitationClient() {
         <footer className="pt-2 pb-4 text-center space-y-3">
           <RevealOnScroll>
             <FestiveFooterScene />
-            <p className="mt-3 font-serif text-2xl italic text-[#F2CA50]">
-              Selamat Hari Natal {EVENT_CONFIG.year}
+            <p className="mt-3 font-serif text-xl sm:text-2xl italic text-[#F2CA50]">
+              {EVENT_CONFIG.footerHeadline}
             </p>
-            <p className="mt-2 text-xs text-[#F3DFC1]/85">
+            <p className="mt-1.5 text-sm font-medium text-[#FFF8F0]/90">
               {EVENT_CONFIG.footerNote}
             </p>
-            <p className="mt-4 text-[11px] text-[#FFF8F0]/55">
-              © {EVENT_CONFIG.year} {EVENT_CONFIG.churchName}
+            <p className="mt-4 text-[11px] text-[#F3DFC1]/70">
+              {EVENT_CONFIG.committeeName}
             </p>
           </RevealOnScroll>
         </footer>
