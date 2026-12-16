@@ -434,10 +434,102 @@ export default function InvitationClient({
           </RevealOnScroll>
         </section>
 
-        {/* 5. FOOTER PENUTUP */}
-        <footer className="pt-2 pb-4 text-center space-y-3">
+        {/* 5. MEDIA SOSIAL & FOOTER PENUTUP */}
+        <footer className="pt-2 pb-4 text-center space-y-5">
           <RevealOnScroll>
-            <FestiveFooterScene />
+            <div className="rounded-2xl border border-[#D4AF37]/35 bg-[#4A0B16]/55 p-5 backdrop-blur-md shadow-[0_12px_32px_rgba(20,2,5,0.45)] space-y-3.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F2CA50]">
+                Ikuti Media Sosial Gereja
+              </p>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {/* Instagram Button */}
+                <a
+                  href={EVENT_CONFIG.socialMedia.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#D4AF37]/45 bg-[#24050A]/65 px-4 py-3 text-xs font-medium text-[#FFF8F0] transition hover:border-[#F2CA50] hover:bg-[#D4AF37]/15 active:scale-[0.98]"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className="shrink-0"
+                  >
+                    <defs>
+                      <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#F58529" />
+                        <stop offset="45%" stopColor="#DD2A7B" />
+                        <stop offset="100%" stopColor="#8134AF" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="2"
+                      y="2"
+                      width="20"
+                      height="20"
+                      rx="6"
+                      stroke="url(#igGrad)"
+                      strokeWidth="2.1"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="4.2"
+                      stroke="url(#igGrad)"
+                      strokeWidth="2.1"
+                    />
+                    <circle cx="17.4" cy="6.6" r="1.25" fill="#F2CA50" />
+                  </svg>
+                  <span className="truncate">
+                    {EVENT_CONFIG.socialMedia.instagram.handle}
+                  </span>
+                </a>
+
+                {/* TikTok Button */}
+                <a
+                  href={EVENT_CONFIG.socialMedia.tiktok.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#D4AF37]/45 bg-[#24050A]/65 px-4 py-3 text-xs font-medium text-[#FFF8F0] transition hover:border-[#F2CA50] hover:bg-[#D4AF37]/15 active:scale-[0.98]"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className="shrink-0"
+                  >
+                    {/* Subtle cyan & pink TikTok offset shadow */}
+                    <path
+                      d="M16.5 3.5c.4 2.1 1.9 3.6 4 3.9v2.9c-1.5 0-2.9-.5-4-1.3v5.7a5.4 5.4 0 1 1-4.7-5.3v3a2.5 2.5 0 1 0 1.8 2.4V3.5h2.9Z"
+                      fill="#25F4EE"
+                      transform="translate(-0.7, -0.5)"
+                      opacity="0.85"
+                    />
+                    <path
+                      d="M16.5 3.5c.4 2.1 1.9 3.6 4 3.9v2.9c-1.5 0-2.9-.5-4-1.3v5.7a5.4 5.4 0 1 1-4.7-5.3v3a2.5 2.5 0 1 0 1.8 2.4V3.5h2.9Z"
+                      fill="#FE2C55"
+                      transform="translate(0.7, 0.5)"
+                      opacity="0.85"
+                    />
+                    <path
+                      d="M16.5 3.5c.4 2.1 1.9 3.6 4 3.9v2.9c-1.5 0-2.9-.5-4-1.3v5.7a5.4 5.4 0 1 1-4.7-5.3v3a2.5 2.5 0 1 0 1.8 2.4V3.5h2.9Z"
+                      fill="#FFF8F0"
+                    />
+                  </svg>
+                  <span className="truncate">
+                    {EVENT_CONFIG.socialMedia.tiktok.handle}
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div className="pt-4">
+              <FestiveFooterScene />
+            </div>
             <p className="mt-3 font-serif text-xl sm:text-2xl italic text-[#F2CA50]">
               {EVENT_CONFIG.footerHeadline}
             </p>

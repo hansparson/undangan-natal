@@ -45,6 +45,17 @@ export const EVENT_CONFIG = {
     whatsappNumber: "6282347613970",
   },
 
+  socialMedia: {
+    instagram: {
+      handle: "@gmpu_jemaatagapemamasa",
+      url: "https://www.instagram.com/gmpu_jemaatagapemamasa",
+    },
+    tiktok: {
+      handle: "@gmpu.agape.mamasa",
+      url: "https://www.tiktok.com/@gmpu.agape.mamasa",
+    },
+  },
+
   footerHeadline: "Selamat Hari Natal 25 Desember 2026.",
   footerNote: "Tuhan Yesus memberkati.",
   year: "2026",
