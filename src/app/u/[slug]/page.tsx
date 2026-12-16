@@ -13,31 +13,17 @@ export function generateStaticParams() {
   return VIP_GUESTS.map((guest) => ({ slug: guest.slug }));
 }
 
-async function resolveGuest(slug: string): Promise<{
-  name: string;
-  place: string;
-}> {
-  const serverGuest = await findGuestInServerBySlug(slug);
-  if (serverGuest) {
-    return { name: serverGuest.name, place: serverGuest.place };
-  }
-  const vipGuest = findVipGuestBySlug(slug);
-  if (vipGuest) {
-    return { name: vipGuest.name, place: vipGuest.place };
-  }
-  return { name: slugToDisplayName(slug), place: "Di Tempat" };
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const guest = await resolveGuest(slug);
+  const vipGuest = findVipGuestBySlug(slug);
+  const displayName = vipGuest ? vipGuest.name : slugToDisplayName(slug);
 
-  const title = `Undangan Natal untuk ${guest.name} — ${EVENT_CONFIG.churchShortName}`;
-  const description = `Mengundang Yth. ${guest.name} hadir pada ${EVENT_CONFIG.eventTitle}, ${EVENT_CONFIG.displayDate} (${EVENT_CONFIG.displayTime}) di ${EVENT_CONFIG.location.venueName}.`;
+  const title = `Undangan Natal untuk ${displayName} — ${EVENT_CONFIG.churchShortName}`;
+  const description = `Mengundang Yth. ${displayName} hadir pada ${EVENT_CONFIG.eventTitle}, ${EVENT_CONFIG.displayDate} (${EVENT_CONFIG.displayTime}) di ${EVENT_CONFIG.location.venueName}.`;
 
   return {
     title,
@@ -56,14 +42,32 @@ export async function generateMetadata({
   };
 }
 
-export default async function PersonalizedInvitationPage({
+async function GuestInvitationLoader({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const guest = await resolveGuest(slug);
+  const serverGuest = await findGuestInServerBySlug(slug);
+  const vipGuest = findVipGuestBySlug(slug);
 
+  const guestName =
+    serverGuest?.name ?? vipGuest?.name ?? slugToDisplayName(slug);
+  const guestPlace = serverGuest?.place ?? vipGuest?.place ?? "Di Tempat";
+
+  return (
+    <InvitationClient
+      initialGuestName={guestName}
+      initialGuestPlace={guestPlace}
+    />
+  );
+}
+
+export default function PersonalizedInvitationPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   return (
     <Suspense
       fallback={
@@ -74,10 +78,7 @@ export default async function PersonalizedInvitationPage({
         </div>
       }
     >
-      <InvitationClient
-        initialGuestName={guest.name}
-        initialGuestPlace={guest.place}
-      />
+      <GuestInvitationLoader params={params} />
     </Suspense>
   );
 }
