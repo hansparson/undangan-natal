@@ -2,15 +2,24 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, Copy, Send } from "lucide-react";
+import { ArrowLeft, Check, Copy, Link2, Send } from "lucide-react";
 import { EVENT_CONFIG } from "@/config/event";
+import { VIP_GUESTS } from "@/config/guests";
+
+function toSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export default function BlastHelperPage() {
   const [baseUrl, setBaseUrl] = useState("https://gmpuagapemamasa.site");
   const [namesInput, setNamesInput] = useState(
-    "Keluarga Bpk. Andi\nKeluarga Ibu Maria\nBpk. Hendra & Keluarga"
+    VIP_GUESTS.map((g) => g.name).join("\n")
   );
-  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const guestList = namesInput
     .split("\n")
@@ -19,14 +28,20 @@ export default function BlastHelperPage() {
 
   const buildInviteLink = (name: string) => {
     const cleanBase = baseUrl.replace(/\/+$/, "");
+    const matchedVip = VIP_GUESTS.find(
+      (g) => g.name.toLowerCase() === name.toLowerCase()
+    );
+    if (matchedVip) {
+      return `${cleanBase}/u/${matchedVip.slug}`;
+    }
     return `${cleanBase}/?to=${encodeURIComponent(name)}`;
   };
 
   const buildWaMessage = (name: string) => {
     const link = buildInviteLink(name);
-    return `Shalom ${name} ✨
+    return `Shalom Yth. ${name} ✨
 
-Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i beserta keluarga untuk hadir dalam *${EVENT_CONFIG.eventTitle}* ${EVENT_CONFIG.churchName}.
+Dalam rangka menyambut Kelahiran Sang Juruselamat Tuhan Yesus Kristus, dengan penuh sukacita kami mengundang Bapak/Ibu/Saudara(i) untuk hadir dalam *${EVENT_CONFIG.eventTitle}* ${EVENT_CONFIG.churchName}.
 
 📅 ${EVENT_CONFIG.displayDate}
 ⏰ ${EVENT_CONFIG.displayTime}
@@ -36,13 +51,13 @@ Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i beserta keluarga untu
 Buka undangan digital di sini:
 ${link}
 
-Tuhan Yesus memberkati! 🙏`;
+Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yesus memberkati! 🙏`;
   };
 
-  const handleCopy = async (text: string, idx: number) => {
+  const handleCopy = async (text: string, key: string) => {
     await navigator.clipboard.writeText(text);
-    setCopiedIdx(idx);
-    window.setTimeout(() => setCopiedIdx(null), 2000);
+    setCopiedKey(key);
+    window.setTimeout(() => setCopiedKey(null), 2000);
   };
 
   return (
@@ -58,34 +73,34 @@ Tuhan Yesus memberkati! 🙏`;
 
         <div>
           <h1 className="font-serif text-3xl font-semibold text-[#F2CA50]">
-            Generator Link WA Blast
+            Daftar Undangan Khusus &amp; WA Blast
           </h1>
           <p className="mt-1.5 text-sm text-[#D0C5AF]">
-            Tempel daftar nama jemaat (satu nama per baris) untuk menghasilkan
-            tautan personal &amp; pesan WhatsApp siap kirim.
+            Salin tautan khusus atau langsung kirim pesan WhatsApp untuk tiap
+            tamu. Anda juga bisa menambah nama baru di baris bawah.
           </p>
         </div>
 
         <div className="space-y-4 rounded-2xl border border-[#D4AF37]/35 bg-[#4A0B16]/65 p-5">
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-[#F2CA50]">
-              URL Website Undangan (setelah deploy Vercel)
+              URL Website Undangan
             </label>
             <input
               type="url"
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
-              placeholder="https://natal.gerejaanda.org"
+              placeholder="https://gmpuagapemamasa.site"
               className="mt-2 w-full rounded-xl border border-[#D4AF37]/35 bg-[#24050A]/80 px-4 py-2.5 text-sm text-[#FFF8F0] focus:border-[#F2CA50] focus:outline-none"
             />
           </div>
 
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-[#F2CA50]">
-              Daftar Nama Jemaat (1 nama per baris)
+              Daftar Nama Tamu (1 nama per baris)
             </label>
             <textarea
-              rows={5}
+              rows={10}
               value={namesInput}
               onChange={(e) => setNamesInput(e.target.value)}
               className="mt-2 w-full rounded-xl border border-[#D4AF37]/35 bg-[#24050A]/80 px-4 py-2.5 text-sm text-[#FFF8F0] focus:border-[#F2CA50] focus:outline-none"
@@ -98,32 +113,53 @@ Tuhan Yesus memberkati! 🙏`;
             Hasil ({guestList.length} tamu)
           </p>
           {guestList.map((name, idx) => {
+            const link = buildInviteLink(name);
             const msg = buildWaMessage(name);
             const waShareUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            const linkKey = `link-${idx}-${toSlug(name)}`;
+            const msgKey = `msg-${idx}-${toSlug(name)}`;
             return (
               <div
                 key={`${name}-${idx}`}
-                className="flex flex-col gap-3 rounded-2xl border border-[#D4AF37]/30 bg-[#4A0B16]/50 p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-2xl border border-[#D4AF37]/30 bg-[#4A0B16]/50 p-4"
               >
                 <div className="min-w-0">
-                  <p className="font-serif text-base font-semibold text-[#F8F4EC]">
-                    {name}
+                  <p className="font-serif text-base font-semibold text-[#FFF8F0]">
+                    {idx + 1}. {name}
                   </p>
-                  <p className="truncate text-xs text-[#D0C5AF]">
-                    {buildInviteLink(name)}
+                  <p className="truncate text-xs text-[#F2CA50]/85 mt-0.5">
+                    {link}
                   </p>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => void handleCopy(msg, idx)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/45 px-3 py-2 text-xs font-medium text-[#F8F4EC] hover:bg-[#D4AF37]/15"
+                    onClick={() => void handleCopy(link, linkKey)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/45 px-3 py-2 text-xs font-medium text-[#FFF8F0] hover:bg-[#D4AF37]/15"
                   >
-                    {copiedIdx === idx ? (
+                    {copiedKey === linkKey ? (
                       <>
                         <Check className="h-3.5 w-3.5 text-emerald-400" />
-                        Tersalin
+                        Link Tersalin
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="h-3.5 w-3.5 text-[#F2CA50]" />
+                        Salin Link
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => void handleCopy(msg, msgKey)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/45 px-3 py-2 text-xs font-medium text-[#FFF8F0] hover:bg-[#D4AF37]/15"
+                  >
+                    {copiedKey === msgKey ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-400" />
+                        Pesan Tersalin
                       </>
                     ) : (
                       <>

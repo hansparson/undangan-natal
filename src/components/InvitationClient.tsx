@@ -30,11 +30,30 @@ import CountdownTimer from "./CountdownTimer";
 import MusicToggle from "./MusicToggle";
 import RevealOnScroll from "./RevealOnScroll";
 
-export default function InvitationClient() {
+interface InvitationClientProps {
+  initialGuestName?: string;
+  initialGuestPlace?: string;
+}
+
+export default function InvitationClient({
+  initialGuestName,
+  initialGuestPlace,
+}: InvitationClientProps = {}) {
   const searchParams = useSearchParams();
   const rawGuest = searchParams.get("to")?.trim();
+  const rawPlace = searchParams.get("di")?.trim();
   const guestName =
-    rawGuest && rawGuest.length > 0 ? rawGuest : "Keluarga & Sahabat Terkasih";
+    rawGuest && rawGuest.length > 0
+      ? rawGuest
+      : initialGuestName && initialGuestName.length > 0
+        ? initialGuestName
+        : "Keluarga & Sahabat Terkasih";
+  const guestPlace =
+    rawPlace && rawPlace.length > 0
+      ? rawPlace
+      : initialGuestPlace && initialGuestPlace.length > 0
+        ? initialGuestPlace
+        : "Di Tempat";
 
   const [isOpened, setIsOpened] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -129,6 +148,9 @@ export default function InvitationClient() {
             </p>
             <p className="mt-1 font-serif text-lg font-medium text-[#F2CA50]">
               {guestName}
+            </p>
+            <p className="mt-0.5 text-xs text-[#FFF8F0]/75">
+              {guestPlace === "Di Tempat" ? "Di Tempat" : `Di ${guestPlace}`}
             </p>
           </div>
 
