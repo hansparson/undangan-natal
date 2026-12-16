@@ -5,8 +5,10 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Check,
+  Cloud,
   Copy,
   Link2,
+  Loader2,
   Plus,
   RotateCcw,
   Send,
@@ -47,7 +49,10 @@ function getDefaultGuests(): SavedGuest[] {
 export default function BlastHelperPage() {
   const [baseUrl, setBaseUrl] = useState("https://gmpuagapemamasa.site");
   const [guests, setGuests] = useState<SavedGuest[]>(getDefaultGuests);
-  const [hydrated, setHydrated] = useState(false);
+  const [storageMode, setStorageMode] = useState<"loading" | "redis" | "local">(
+    "loading"
+  );
+  const [isSaving, setIsSaving] = useState(false);
 
   // Add-guest form state
   const [newName, setNewName] = useState("");
@@ -55,99 +60,208 @@ export default function BlastHelperPage() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [justAddedName, setJustAddedName] = useState<string | null>(null);
 
-  // Load saved guests & baseUrl from localStorage on mount
+  // Load guests from Server API (/api/guests) with localStorage fallback
   useEffect(() => {
+    let active = true;
+
     try {
-      const savedGuestsRaw = window.localStorage.getItem(STORAGE_KEY);
-      if (savedGuestsRaw) {
-        const parsed = JSON.parse(savedGuestsRaw) as SavedGuest[];
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setGuests(parsed);
-        }
-      }
       const savedUrl = window.localStorage.getItem(URL_STORAGE_KEY);
-      if (savedUrl) {
-        setBaseUrl(savedUrl);
-      }
+      if (savedUrl) setBaseUrl(savedUrl);
     } catch {
-      // Ignore storage errors
-    } finally {
-      setHydrated(true);
+      // ignore
     }
+
+    fetch("/api/guests", { cache: "no-store" })
+      .then((res) => res.json())
+      .then(
+        (data: {
+          guests?: SavedGuest[];
+          source?: "redis" | "default";
+          serverConfigured?: boolean;
+        }) => {
+          if (!active) return;
+          if (data.serverConfigured && Array.isArray(data.guests)) {
+            setGuests(data.guests);
+            setStorageMode("redis");
+          } else {
+            // Fallback to localStorage if server DB is not connected yet
+            try {
+              const raw = window.localStorage.getItem(STORAGE_KEY);
+              if (raw) {
+                const parsed = JSON.parse(raw) as SavedGuest[];
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                  setGuests(parsed);
+                }
+              }
+            } catch {
+              // ignore
+            }
+            setStorageMode("local");
+          }
+        }
+      )
+      .catch(() => {
+        if (!active) return;
+        setStorageMode("local");
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  // Auto-save guests whenever list changes (after hydration)
-  useEffect(() => {
-    if (!hydrated) return;
+  const persistLocalBackup = (list: SavedGuest[]) => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     } catch {
-      // Ignore storage quota errors
+      // ignore
     }
-  }, [guests, hydrated]);
+  };
 
-  // Auto-save baseUrl
-  useEffect(() => {
-    if (!hydrated) return;
+  const handleBaseUrlChange = (val: string) => {
+    setBaseUrl(val);
     try {
-      window.localStorage.setItem(URL_STORAGE_KEY, baseUrl);
+      window.localStorage.setItem(URL_STORAGE_KEY, val);
     } catch {
-      // Ignore storage errors
+      // ignore
     }
-  }, [baseUrl, hydrated]);
+  };
 
-  const handleAddGuest = (e: React.FormEvent) => {
+  const handleAddGuest = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = newName.trim();
-    if (!trimmedName) return;
+    if (!trimmedName || isSaving) return;
 
     const trimmedPlace = newPlace.trim() || "Di Tempat";
-    const slug = toSlug(trimmedName);
+    setIsSaving(true);
 
-    const newItem: SavedGuest = {
-      id: `custom-${Date.now()}`,
-      name: trimmedName,
-      place: trimmedPlace,
-      slug,
-      sent: false,
-    };
+    try {
+      const res = await fetch("/api/guests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmedName, place: trimmedPlace }),
+      });
+      const data = (await res.json()) as {
+        guests?: SavedGuest[];
+        savedToServer?: boolean;
+      };
 
-    // Prepend or append? Append so numbering matches the committee's growing list!
-    setGuests((prev) => [...prev, newItem]);
-    setNewName("");
-    setNewPlace("");
-    setJustAddedName(trimmedName);
-    window.setTimeout(() => setJustAddedName(null), 2500);
+      if (data.savedToServer && Array.isArray(data.guests)) {
+        setGuests(data.guests);
+        setStorageMode("redis");
+      } else {
+        const localItem: SavedGuest = {
+          id: `custom-${Date.now()}`,
+          name: trimmedName,
+          place: trimmedPlace,
+          slug: toSlug(trimmedName) || `tamu-${Date.now()}`,
+          sent: false,
+        };
+        setGuests((prev) => {
+          const next = [...prev, localItem];
+          persistLocalBackup(next);
+          return next;
+        });
+      }
+
+      setNewName("");
+      setNewPlace("");
+      setJustAddedName(trimmedName);
+      window.setTimeout(() => setJustAddedName(null), 2500);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
-  const handleDeleteGuest = (id: string) => {
-    setGuests((prev) => prev.filter((g) => g.id !== id));
+  const handleDeleteGuest = async (id: string) => {
+    setGuests((prev) => {
+      const next = prev.filter((g) => g.id !== id);
+      persistLocalBackup(next);
+      return next;
+    });
+
+    try {
+      const res = await fetch(`/api/guests?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      const data = (await res.json()) as {
+        guests?: SavedGuest[];
+        savedToServer?: boolean;
+      };
+      if (data.savedToServer && Array.isArray(data.guests)) {
+        setGuests(data.guests);
+      }
+    } catch {
+      // already updated optimistically
+    }
   };
 
-  const handleToggleSent = (id: string) => {
-    setGuests((prev) =>
-      prev.map((g) => (g.id === id ? { ...g, sent: !g.sent } : g))
-    );
+  const handleToggleSent = async (id: string) => {
+    const target = guests.find((g) => g.id === id);
+    const nextSent = !target?.sent;
+
+    setGuests((prev) => {
+      const next = prev.map((g) =>
+        g.id === id ? { ...g, sent: nextSent } : g
+      );
+      persistLocalBackup(next);
+      return next;
+    });
+
+    try {
+      const res = await fetch("/api/guests", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, sent: nextSent }),
+      });
+      const data = (await res.json()) as {
+        guests?: SavedGuest[];
+        savedToServer?: boolean;
+      };
+      if (data.savedToServer && Array.isArray(data.guests)) {
+        setGuests(data.guests);
+      }
+    } catch {
+      // already updated optimistically
+    }
   };
 
-  const handleResetDefaults = () => {
+  const handleResetDefaults = async () => {
     if (
-      window.confirm(
-        "Kembalikan daftar tamu ke 10 tamu awal? Tamu tambahan yang Anda ketik akan dihapus dari browser ini."
+      !window.confirm(
+        "Kembalikan daftar tamu ke 10 tamu awal? Tamu tambahan yang Anda ketik akan dihapus."
       )
     ) {
-      setGuests(getDefaultGuests());
+      return;
+    }
+
+    const defaults = getDefaultGuests();
+    setGuests(defaults);
+    persistLocalBackup(defaults);
+
+    try {
+      const res = await fetch("/api/guests?reset=true", { method: "DELETE" });
+      const data = (await res.json()) as {
+        guests?: SavedGuest[];
+        savedToServer?: boolean;
+      };
+      if (data.savedToServer && Array.isArray(data.guests)) {
+        setGuests(data.guests);
+      }
+    } catch {
+      // ignore
     }
   };
 
   const buildInviteLink = (guest: SavedGuest) => {
     const cleanBase = baseUrl.replace(/\/+$/, "");
-    const matchedVip = VIP_GUESTS.find((v) => v.slug === guest.slug);
-    if (matchedVip) {
-      return `${cleanBase}/u/${matchedVip.slug}`;
-    }
     const baseGuestUrl = `${cleanBase}/u/${guest.slug}`;
-    if (guest.place && guest.place !== "Di Tempat") {
+    if (
+      storageMode !== "redis" &&
+      guest.place &&
+      guest.place !== "Di Tempat" &&
+      !VIP_GUESTS.some((v) => v.slug === guest.slug)
+    ) {
       return `${baseGuestUrl}?di=${encodeURIComponent(guest.place)}`;
     }
     return baseGuestUrl;
@@ -181,7 +295,7 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
   return (
     <div className="min-h-screen bg-[#24050A] px-5 py-10 text-[#FFF8F0]">
       <div className="mx-auto max-w-xl space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-medium text-[#F2CA50] hover:underline"
@@ -192,7 +306,7 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
 
           <button
             type="button"
-            onClick={handleResetDefaults}
+            onClick={() => void handleResetDefaults()}
             className="inline-flex items-center gap-1.5 text-xs text-[#D0C5AF]/75 hover:text-[#F2CA50] transition"
             title="Kembalikan ke 10 daftar awal"
           >
@@ -201,20 +315,43 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
           </button>
         </div>
 
-        <div>
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#4A0B16]/70 px-3 py-1 text-[11px] font-medium">
+            {storageMode === "loading" ? (
+              <>
+                <Loader2 className="h-3 w-3 animate-spin text-[#F2CA50]" />
+                <span className="text-[#D0C5AF]">Menyambung ke server...</span>
+              </>
+            ) : storageMode === "redis" ? (
+              <>
+                <Cloud className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="text-emerald-300">
+                  Tersimpan di Server (Sinkron di Semua Perangkat)
+                </span>
+              </>
+            ) : (
+              <>
+                <Cloud className="h-3.5 w-3.5 text-[#F2CA50]" />
+                <span className="text-[#FFE088]">
+                  Mode Browser Lokal (Hubungkan Upstash di Vercel untuk sinkron
+                  server)
+                </span>
+              </>
+            )}
+          </div>
+
           <h1 className="font-serif text-3xl font-semibold text-[#F2CA50]">
             Daftar Undangan Khusus &amp; WA Blast
           </h1>
-          <p className="mt-1.5 text-sm text-[#D0C5AF]">
+          <p className="text-sm text-[#D0C5AF]">
             Ketik tujuan surat/tamu baru lalu tekan <strong>Enter</strong> atau{" "}
-            <strong>Simpan</strong>. Data otomatis tersimpan di browser ini agar
-            tetap ada saat halaman di-refresh.
+            <strong>Simpan</strong>. URL khusus otomatis dibuat &amp; tersimpan.
           </p>
         </div>
 
-        {/* Form Tambah Tamu Baru (Enter / Save -> Auto Persist) */}
+        {/* Form Tambah Tamu Baru (Enter / Save -> Server Redis) */}
         <form
-          onSubmit={handleAddGuest}
+          onSubmit={(e) => void handleAddGuest(e)}
           className="space-y-4 rounded-2xl border border-[#D4AF37]/40 bg-[#4A0B16]/70 p-5 shadow-[0_12px_32px_rgba(18,2,5,0.5)]"
         >
           <div>
@@ -247,11 +384,15 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
             <div className="flex items-end">
               <button
                 type="submit"
-                disabled={!newName.trim()}
+                disabled={!newName.trim() || isSaving}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#F2CA50] to-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-[#24050A] shadow-[0_6px_20px_rgba(212,175,55,0.35)] transition hover:brightness-110 active:scale-95 disabled:opacity-40"
               >
-                <Plus className="h-4 w-4" />
-                <span>Simpan</span>
+                {isSaving ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Plus className="h-4 w-4" />
+                )}
+                <span>{isSaving ? "Menyimpan..." : "Simpan"}</span>
               </button>
             </div>
           </div>
@@ -264,7 +405,7 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
           )}
         </form>
 
-        {/* Pengaturan Base URL (ringkas) */}
+        {/* Pengaturan Base URL */}
         <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#4A0B16]/40 px-4 py-3">
           <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#D0C5AF]">
             Domain Website Undangan
@@ -272,7 +413,7 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
           <input
             type="url"
             value={baseUrl}
-            onChange={(e) => setBaseUrl(e.target.value)}
+            onChange={(e) => handleBaseUrlChange(e.target.value)}
             placeholder="https://gmpuagapemamasa.site"
             className="mt-1.5 w-full rounded-lg border border-[#D4AF37]/25 bg-[#24050A]/70 px-3 py-2 text-xs text-[#FFF8F0] focus:border-[#F2CA50] focus:outline-none"
           />
@@ -305,7 +446,7 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <p className="font-serif text-base font-semibold text-[#FFF8F0]">
                         {idx + 1}. {guest.name}
                       </p>
@@ -322,7 +463,7 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
 
                   <button
                     type="button"
-                    onClick={() => handleDeleteGuest(guest.id)}
+                    onClick={() => void handleDeleteGuest(guest.id)}
                     aria-label={`Hapus ${guest.name}`}
                     title="Hapus dari daftar"
                     className="rounded-lg p-1.5 text-[#D0C5AF]/60 hover:bg-red-500/20 hover:text-red-300 transition"
@@ -373,7 +514,7 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => {
-                      if (!guest.sent) handleToggleSent(guest.id);
+                      if (!guest.sent) void handleToggleSent(guest.id);
                     }}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#D4AF37] px-3 py-2 text-xs font-semibold text-[#24050A] hover:brightness-110"
                   >
@@ -383,7 +524,7 @@ Merupakan sukacita bagi kami apabila Bapak/Ibu/Saudara(i) dapat hadir. Tuhan Yes
 
                   <button
                     type="button"
-                    onClick={() => handleToggleSent(guest.id)}
+                    onClick={() => void handleToggleSent(guest.id)}
                     className={`ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition ${
                       guest.sent
                         ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
