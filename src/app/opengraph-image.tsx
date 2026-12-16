@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { EVENT_CONFIG } from "@/config/event";
 
@@ -5,7 +7,12 @@ export const alt = `${EVENT_CONFIG.eventTitle} — ${EVENT_CONFIG.churchName}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logoBuffer = await readFile(
+    path.join(process.cwd(), "public/images/logo-gereja.png")
+  );
+  const logoDataUri = `data:image/png;base64,${logoBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -19,30 +26,57 @@ export default function OpenGraphImage() {
           background:
             "radial-gradient(circle at 50% 25%, #6E1120 0%, #3A0710 58%, #1C0307 100%)",
           color: "#FFF8F0",
-          padding: "56px",
+          padding: "48px",
           position: "relative",
           fontFamily: "Georgia, serif",
         }}
       >
-        {/* Outer gold frame */}
+        {/* Outer gold ornamental frame */}
         <div
           style={{
             position: "absolute",
-            inset: "24px",
-            border: "2px solid rgba(212, 175, 55, 0.45)",
+            inset: "22px",
+            border: "2px solid rgba(212, 175, 55, 0.55)",
             borderRadius: "24px",
             display: "flex",
           }}
         />
 
+        {/* Church Logo in crisp ivory-gold circular medallion */}
         <div
           style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "112px",
+            height: "112px",
+            borderRadius: "9999px",
+            background: "#FFF8F0",
+            border: "4px solid #D4AF37",
+            padding: "6px",
+            boxShadow: "0 0 28px rgba(242, 202, 80, 0.45)",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={logoDataUri}
+            alt={EVENT_CONFIG.churchName}
+            width={96}
+            height={96}
+            style={{ objectFit: "contain" }}
+          />
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            marginTop: 18,
             fontSize: 22,
             letterSpacing: "0.24em",
             textTransform: "uppercase",
             color: "#F2CA50",
             fontFamily: "sans-serif",
-            fontWeight: 600,
+            fontWeight: 700,
           }}
         >
           {EVENT_CONFIG.churchName}
@@ -50,12 +84,13 @@ export default function OpenGraphImage() {
 
         <div
           style={{
-            marginTop: 28,
-            fontSize: 64,
+            display: "flex",
+            marginTop: 16,
+            fontSize: 58,
             fontWeight: 700,
             textAlign: "center",
-            color: "#F8F4EC",
-            lineHeight: 1.15,
+            color: "#FFF8F0",
+            lineHeight: 1.12,
           }}
         >
           {EVENT_CONFIG.eventTitle}
@@ -64,12 +99,12 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            marginTop: 28,
-            padding: "16px 36px",
+            marginTop: 24,
+            padding: "14px 34px",
             borderRadius: "16px",
-            border: "1px solid rgba(212, 175, 55, 0.5)",
-            background: "rgba(28, 37, 65, 0.7)",
-            fontSize: 28,
+            border: "1.5px solid rgba(212, 175, 55, 0.55)",
+            background: "rgba(74, 11, 22, 0.82)",
+            fontSize: 26,
             fontStyle: "italic",
             color: "#FFE088",
             textAlign: "center",
@@ -81,10 +116,10 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            marginTop: 32,
-            fontSize: 24,
+            marginTop: 24,
+            fontSize: 22,
             fontFamily: "sans-serif",
-            color: "#D0C5AF",
+            color: "#F3DFC1",
           }}
         >
           {`${EVENT_CONFIG.displayDate} • ${EVENT_CONFIG.displayTime}`}
