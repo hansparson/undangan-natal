@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-crimson-deep: #24050A;
+  --color-crimson-card: #4A0B16;
+  --color-crimson-rich: #6E1120;
+  --color-gold: #D4AF37;
+  --color-gold-bright: #F2CA50;
+  --color-ivory: #FFF8F0;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: #24050A;
+  color: #FFF8F0;
+}
+
+@keyframes bulb-twinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+  50% {
+    opacity: 0.45;
+    filter: brightness(0.75);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes bulb-glow {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.12;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes ornament-sway {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes reindeer-flight {
+  0% {
+    transform: translate3d(-220px, 16px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  30% {
+    transform: translate3d(28vw, -6px, 0) rotate(2deg);
+  }
+  65% {
+    transform: translate3d(70vw, 12px, 0) rotate(-2deg);
+  }
+  92% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 220px), -14px, 0) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+.animate-bulb-twinkle {
+  animation: bulb-twinkle 2.2s ease-in-out infinite;
+}
+
+.animate-bulb-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bulb-glow 2.2s ease-in-out infinite;
+}
+
+.animate-ornament-sway {
+  transform-origin: top center;
+  animation: ornament-sway 4.6s ease-in-out infinite;
+}
+
+.animate-ornament-sway-slow {
+  transform-origin: top center;
+  animation: ornament-sway 5.8s ease-in-out infinite reverse;
+}
+
+.animate-reindeer-flight {
+  animation: reindeer-flight 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes page-flip-next {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  45% {
+    transform: rotateY(-24deg) scale(0.97);
+    opacity: 0.72;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes page-flip-prev {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  45% {
+    transform: rotateY(24deg) scale(0.97);
+    opacity: 0.72;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-page-flip-next {
+  transform-origin: left center;
+  animation: page-flip-next 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-page-flip-prev {
+  transform-origin: left center;
+  animation: page-flip-prev 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bulb-twinkle,
+  .animate-bulb-glow,
+  .animate-ornament-sway,
+  .animate-ornament-sway-slow,
+  .animate-reindeer-flight {
+    animation: none;
+  }
 }
