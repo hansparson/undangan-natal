@@ -68,8 +68,8 @@ export default function InvitationClient() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const whatsappRsvpUrl = `https://wa.me/${EVENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Shalom, saya ${guestName} mengonfirmasi kehadiran pada ${EVENT_CONFIG.eventTitle} di ${EVENT_CONFIG.churchName} (${EVENT_CONFIG.displayDate}). Tuhan Yesus memberkati!`
+  const whatsappContactUrl = `https://wa.me/${EVENT_CONFIG.contactPerson.whatsappNumber}?text=${encodeURIComponent(
+    `Shalom panitia ${EVENT_CONFIG.churchName}, saya ${guestName} ingin menanyakan informasi terkait ${EVENT_CONFIG.eventTitle}. Terima kasih, Tuhan Yesus memberkati!`
   )}`;
 
   return (
@@ -388,13 +388,18 @@ export default function InvitationClient() {
                   </a>
 
                   <a
-                    href={whatsappRsvpUrl}
+                    href={whatsappContactUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/55 bg-[#24050A]/60 px-5 py-3 text-sm font-medium text-[#FFF8F0] transition hover:border-[#F2CA50] hover:bg-[#D4AF37]/15 active:scale-[0.98]"
+                    className="inline-flex w-full flex-col items-center justify-center gap-0.5 rounded-xl border border-[#D4AF37]/55 bg-[#24050A]/60 px-5 py-3 text-sm font-medium text-[#FFF8F0] transition hover:border-[#F2CA50] hover:bg-[#D4AF37]/15 active:scale-[0.98]"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#F2CA50]" />
-                    <span>Konfirmasi Kehadiran via WhatsApp</span>
+                    <span className="inline-flex items-center gap-2">
+                      <MessageCircle className="h-4 w-4 text-[#F2CA50]" />
+                      <span>{EVENT_CONFIG.contactPerson.title} (WhatsApp)</span>
+                    </span>
+                    <span className="text-xs text-[#F2CA50]/90">
+                      {EVENT_CONFIG.contactPerson.displayNumber}
+                    </span>
                   </a>
                 </div>
               </div>

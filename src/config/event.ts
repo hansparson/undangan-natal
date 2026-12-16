@@ -38,8 +38,11 @@ export const EVENT_CONFIG = {
     parkingNote: "Klik tombol di bawah untuk petunjuk arah langsung via Google Maps.",
   },
 
-  // Opsional: nomor WhatsApp sekretariat untuk tombol RSVP via WA (format 628xxx tanpa +)
-  whatsappNumber: "6281234567890",
+  contactPerson: {
+    title: "Contact Person Ibadah",
+    displayNumber: "+62 823-4761-3970",
+    whatsappNumber: "6282347613970",
+  },
 
   footerNote: "Damai dan sukacita Natal menyertai kita semua.",
   year: "2026",
