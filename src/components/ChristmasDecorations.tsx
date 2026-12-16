@@ -1,60 +1,80 @@
 "use client";
 
-export function ChristmasStringLights() {
+export function ChristmasStringLights({
+  belowHeader = false,
+}: {
+  belowHeader?: boolean;
+}) {
   const bulbs = [
-    { cx: 24, cy: 20, color: "#F2CA50", glow: "rgba(242,202,80,0.9)", delay: "0s" },
-    { cx: 68, cy: 32, color: "#FFF4D2", glow: "rgba(255,244,210,0.9)", delay: "0.4s" },
-    { cx: 114, cy: 36, color: "#FF5E6C", glow: "rgba(255,94,108,0.85)", delay: "0.8s" },
-    { cx: 162, cy: 28, color: "#34D399", glow: "rgba(52,211,153,0.8)", delay: "1.2s" },
-    { cx: 210, cy: 18, color: "#F2CA50", glow: "rgba(242,202,80,0.9)", delay: "0.2s" },
-    { cx: 258, cy: 28, color: "#FFF4D2", glow: "rgba(255,244,210,0.9)", delay: "0.9s" },
-    { cx: 306, cy: 36, color: "#FF5E6C", glow: "rgba(255,94,108,0.85)", delay: "1.5s" },
-    { cx: 352, cy: 32, color: "#34D399", glow: "rgba(52,211,153,0.8)", delay: "0.6s" },
-    { cx: 396, cy: 20, color: "#F2CA50", glow: "rgba(242,202,80,0.9)", delay: "1.1s" },
+    { cx: 28, cy: 14, color: "#FFE088", delay: "0s" },
+    { cx: 74, cy: 22, color: "#FFF8E7", delay: "0.5s" },
+    { cx: 122, cy: 25, color: "#FF6B7A", delay: "1.0s" },
+    { cx: 168, cy: 19, color: "#FFE088", delay: "0.3s" },
+    { cx: 210, cy: 12, color: "#FFF8E7", delay: "0.8s" },
+    { cx: 252, cy: 19, color: "#4ADE80", delay: "1.3s" },
+    { cx: 298, cy: 25, color: "#FFE088", delay: "0.6s" },
+    { cx: 346, cy: 22, color: "#FF6B7A", delay: "1.1s" },
+    { cx: 392, cy: 14, color: "#FFF8E7", delay: "0.2s" },
   ];
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-1/2 z-40 w-full max-w-[480px] -translate-x-1/2 overflow-visible"
+      className={`pointer-events-none fixed left-1/2 z-30 w-full max-w-[460px] -translate-x-1/2 overflow-visible transition-all duration-500 ${
+        belowHeader ? "top-[58px]" : "top-0"
+      }`}
     >
       <svg
-        viewBox="0 0 420 58"
+        viewBox="0 0 420 46"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-auto"
       >
-        {/* Subtle evergreen pine branch silhouette along the wire */}
+        <defs>
+          <filter id="fairyGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="4.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Delicate double golden garland wire */}
         <path
-          d="M 0 10 Q 105 48 210 16 Q 315 48 420 10"
-          stroke="rgba(212, 175, 55, 0.55)"
-          strokeWidth="1.7"
+          d="M 0 4 Q 105 34 210 10 Q 315 34 420 4"
+          stroke="rgba(212, 175, 55, 0.52)"
+          strokeWidth="1.2"
           fill="none"
         />
 
         {bulbs.map((b, i) => (
-          <g key={i}>
+          <g key={i} filter="url(#fairyGlow)">
+            {/* Tiny gold socket */}
             <rect
-              x={b.cx - 2.2}
-              y={b.cy - 2}
-              width="4.4"
-              height="4.5"
-              rx="1"
-              fill="#B38F32"
+              x={b.cx - 1.6}
+              y={b.cy - 1.5}
+              width="3.2"
+              height="3.2"
+              rx="0.8"
+              fill="#C7A03C"
             />
+            {/* Soft warm halo */}
             <circle
               cx={b.cx}
-              cy={b.cy + 7}
-              r="11.5"
-              fill={b.glow}
+              cy={b.cy + 5}
+              r="7.5"
+              fill={b.color}
+              fillOpacity="0.32"
               className="animate-bulb-glow"
               style={{ animationDelay: b.delay }}
             />
+            {/* Delicate teardrop fairy bulb */}
             <ellipse
               cx={b.cx}
-              cy={b.cy + 7}
-              rx="4.2"
-              ry="5.8"
+              cy={b.cy + 5}
+              rx="2.9"
+              ry="4.2"
               fill={b.color}
               className="animate-bulb-twinkle"
               style={{ animationDelay: b.delay }}
@@ -66,29 +86,35 @@ export function ChristmasStringLights() {
   );
 }
 
-export function HangingOrnaments() {
+export function HangingOrnaments({
+  belowHeader = false,
+}: {
+  belowHeader?: boolean;
+}) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-1/2 z-30 flex w-full max-w-[480px] -translate-x-1/2 justify-between px-3"
+      className={`pointer-events-none fixed left-1/2 z-20 flex w-full max-w-[460px] -translate-x-1/2 justify-between px-3 transition-all duration-500 ${
+        belowHeader ? "top-[58px]" : "top-0"
+      }`}
     >
-      {/* Left Hanging Baubles */}
-      <div className="flex items-start gap-2">
+      {/* Left Hanging Ornaments */}
+      <div className="flex items-start gap-1.5">
         <svg
-          width="36"
-          height="112"
+          width="30"
+          height="92"
           viewBox="0 0 36 112"
           fill="none"
-          className="animate-ornament-sway drop-shadow-[0_4px_12px_rgba(242,202,80,0.35)]"
+          className="animate-ornament-sway drop-shadow-[0_4px_12px_rgba(242,202,80,0.3)]"
         >
-          <line x1="18" y1="0" x2="18" y2="68" stroke="#D4AF37" strokeWidth="1.2" strokeOpacity="0.65" />
-          <rect x="14" y="65" width="8" height="6" rx="1.5" fill="#F2CA50" />
-          <circle cx="18" cy="86" r="15" fill="url(#crimsonBauble)" stroke="#F2CA50" strokeWidth="1.2" />
-          <path d="M9 84 Q18 92 27 84" stroke="#FFE088" strokeWidth="1.1" fill="none" strokeOpacity="0.75" />
-          <circle cx="14" cy="81" r="2.2" fill="#FFF8F0" fillOpacity="0.55" />
+          <line x1="18" y1="0" x2="18" y2="66" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.6" />
+          <rect x="14.5" y="63" width="7" height="5.5" rx="1.2" fill="#F2CA50" />
+          <circle cx="18" cy="83" r="13.5" fill="url(#crimsonBauble)" stroke="#F2CA50" strokeWidth="1.1" />
+          <path d="M10 81 Q18 89 26 81" stroke="#FFE088" strokeWidth="1" fill="none" strokeOpacity="0.7" />
+          <circle cx="14" cy="78" r="2" fill="#FFF8F0" fillOpacity="0.6" />
           <defs>
             <radialGradient id="crimsonBauble" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#E11D48" />
+              <stop offset="0%" stopColor="#F43F5E" />
               <stop offset="65%" stopColor="#881337" />
               <stop offset="100%" stopColor="#4C0519" />
             </radialGradient>
@@ -96,48 +122,48 @@ export function HangingOrnaments() {
         </svg>
 
         <svg
-          width="26"
-          height="78"
+          width="20"
+          height="62"
           viewBox="0 0 26 78"
           fill="none"
-          className="animate-ornament-sway-slow drop-shadow-[0_4px_10px_rgba(242,202,80,0.4)]"
+          className="animate-ornament-sway-slow drop-shadow-[0_2px_8px_rgba(242,202,80,0.45)]"
         >
-          <line x1="13" y1="0" x2="13" y2="44" stroke="#D4AF37" strokeWidth="1.1" strokeOpacity="0.55" />
+          <line x1="13" y1="0" x2="13" y2="42" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.5" />
           <path
-            d="M13 44 L15.8 52 L24 54.5 L15.8 57 L13 65 L10.2 57 L2 54.5 L10.2 52 Z"
+            d="M13 42 L15.5 50 L23 52.5 L15.5 55 L13 63 L10.5 55 L3 52.5 L10.5 50 Z"
             fill="#F2CA50"
           />
         </svg>
       </div>
 
-      {/* Right Hanging Baubles */}
-      <div className="flex items-start gap-2">
+      {/* Right Hanging Ornaments */}
+      <div className="flex items-start gap-1.5">
         <svg
-          width="26"
-          height="84"
+          width="20"
+          height="66"
           viewBox="0 0 26 84"
           fill="none"
-          className="animate-ornament-sway-slow drop-shadow-[0_4px_10px_rgba(242,202,80,0.4)]"
+          className="animate-ornament-sway-slow drop-shadow-[0_2px_8px_rgba(242,202,80,0.45)]"
         >
-          <line x1="13" y1="0" x2="13" y2="50" stroke="#D4AF37" strokeWidth="1.1" strokeOpacity="0.55" />
+          <line x1="13" y1="0" x2="13" y2="48" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.5" />
           <path
-            d="M13 50 L15.8 58 L24 60.5 L15.8 63 L13 71 L10.2 63 L2 60.5 L10.2 58 Z"
+            d="M13 48 L15.5 56 L23 58.5 L15.5 61 L13 69 L10.5 61 L3 58.5 L10.5 56 Z"
             fill="#FFE088"
           />
         </svg>
 
         <svg
-          width="36"
-          height="118"
+          width="30"
+          height="96"
           viewBox="0 0 36 118"
           fill="none"
-          className="animate-ornament-sway drop-shadow-[0_4px_12px_rgba(242,202,80,0.35)]"
+          className="animate-ornament-sway drop-shadow-[0_4px_12px_rgba(242,202,80,0.3)]"
         >
-          <line x1="18" y1="0" x2="18" y2="74" stroke="#D4AF37" strokeWidth="1.2" strokeOpacity="0.65" />
-          <rect x="14" y="71" width="8" height="6" rx="1.5" fill="#FFE088" />
-          <circle cx="18" cy="92" r="15" fill="url(#goldBauble)" stroke="#FFE088" strokeWidth="1.2" />
-          <path d="M9 90 Q18 98 27 90" stroke="#7F1D1D" strokeWidth="1.2" fill="none" strokeOpacity="0.5" />
-          <circle cx="14" cy="87" r="2.2" fill="#FFF8F0" fillOpacity="0.65" />
+          <line x1="18" y1="0" x2="18" y2="70" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.6" />
+          <rect x="14.5" y="67" width="7" height="5.5" rx="1.2" fill="#FFE088" />
+          <circle cx="18" cy="87" r="13.5" fill="url(#goldBauble)" stroke="#FFE088" strokeWidth="1.1" />
+          <path d="M10 85 Q18 93 26 85" stroke="#7F1D1D" strokeWidth="1.1" fill="none" strokeOpacity="0.45" />
+          <circle cx="14" cy="82" r="2" fill="#FFF8F0" fillOpacity="0.7" />
           <defs>
             <radialGradient id="goldBauble" cx="35%" cy="30%" r="70%">
               <stop offset="0%" stopColor="#FFE088" />
@@ -156,7 +182,6 @@ export function HollyDivider() {
     <div className="flex items-center justify-center gap-3 py-1" aria-hidden="true">
       <span className="h-[1px] w-14 bg-gradient-to-r from-transparent to-[#D4AF37]/65" />
       <svg width="34" height="20" viewBox="0 0 34 20" fill="none">
-        {/* Left holly leaf */}
         <path
           d="M15 10 C11 5, 5 5, 2 10 C5 15, 11 15, 15 10 Z"
           fill="#15803D"
@@ -164,7 +189,6 @@ export function HollyDivider() {
           strokeWidth="0.7"
           strokeOpacity="0.6"
         />
-        {/* Right holly leaf */}
         <path
           d="M19 10 C23 5, 29 5, 32 10 C29 15, 23 15, 19 10 Z"
           fill="#15803D"
@@ -172,7 +196,6 @@ export function HollyDivider() {
           strokeWidth="0.7"
           strokeOpacity="0.6"
         />
-        {/* Three crimson berries */}
         <circle cx="17" cy="9" r="2.4" fill="#EF4444" />
         <circle cx="15" cy="12" r="2.1" fill="#DC2626" />
         <circle cx="19" cy="12" r="2.1" fill="#F87171" />
@@ -186,7 +209,7 @@ export function FlyingReindeer() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-14 sm:top-16 z-20 overflow-hidden h-28"
+      className="pointer-events-none fixed inset-x-0 top-24 sm:top-24 z-10 overflow-hidden h-24"
     >
       <div className="animate-reindeer-flight flex items-center gap-1 w-max">
         <div className="flex items-center gap-2 pr-1 opacity-80">
@@ -197,8 +220,8 @@ export function FlyingReindeer() {
         </div>
 
         <svg
-          width="176"
-          height="58"
+          width="164"
+          height="54"
           viewBox="0 0 176 58"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

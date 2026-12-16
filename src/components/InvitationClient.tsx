@@ -78,8 +78,8 @@ export default function InvitationClient() {
       <ChristmasScene isOpened={isOpened} storyPulse={storyPulse} />
 
       {/* Festive Christmas Lights, Swaying Hanging Ornaments & Flying Reindeer */}
-      <ChristmasStringLights />
-      <HangingOrnaments />
+      <ChristmasStringLights belowHeader={isOpened} />
+      <HangingOrnaments belowHeader={isOpened} />
       <FlyingReindeer />
 
       {/* ===================================================================== */}
@@ -143,18 +143,18 @@ export default function InvitationClient() {
       {/* STICKY MINIMAL TOP HEADER + SCROLL PROGRESS BAR                       */}
       {/* ===================================================================== */}
       <header
-        className={`fixed top-0 left-0 right-0 z-30 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           isOpened ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         }`}
       >
-        <div className="mx-auto flex max-w-[460px] items-center justify-between border-b border-[#D4AF37]/25 bg-[#2B060C]/80 px-4 py-3 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[460px] items-center justify-between border-b border-[#D4AF37]/30 bg-[#2B060C]/90 px-4 py-3 backdrop-blur-lg shadow-[0_6px_24px_rgba(18,2,5,0.55)]">
           <div className="flex items-center gap-2.5 min-w-0">
             <ChurchLogo size={34} />
-            <span className="truncate font-serif text-sm font-semibold text-[#F2CA50]">
+            <span className="truncate font-serif text-sm font-semibold tracking-wide text-[#FFE088]">
               {EVENT_CONFIG.churchName}
             </span>
           </div>
-          <nav className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-[#FFF8F0]/80">
+          <nav className="flex items-center gap-3.5 text-[11px] font-semibold uppercase tracking-wider text-[#FFF8F0]/85">
             <a href="#kisah" className="hover:text-[#F2CA50] transition">
               Kisah
             </a>
