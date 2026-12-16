@@ -6,7 +6,7 @@ import { ArrowLeft, Check, Copy, Send } from "lucide-react";
 import { EVENT_CONFIG } from "@/config/event";
 
 export default function BlastHelperPage() {
-  const [baseUrl, setBaseUrl] = useState("https://undangan-natal.vercel.app");
+  const [baseUrl, setBaseUrl] = useState("https://gmpuagapemamasa.site");
   const [namesInput, setNamesInput] = useState(
     "Keluarga Bpk. Andi\nKeluarga Ibu Maria\nBpk. Hendra & Keluarga"
   );
