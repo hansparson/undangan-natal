@@ -401,15 +401,10 @@ export default function InvitationClient() {
                     href={whatsappContactUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full flex-col items-center justify-center gap-0.5 rounded-xl border border-[#D4AF37]/55 bg-[#24050A]/60 px-5 py-3 text-sm font-medium text-[#FFF8F0] transition hover:border-[#F2CA50] hover:bg-[#D4AF37]/15 active:scale-[0.98]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/55 bg-[#24050A]/60 px-5 py-3.5 text-sm font-medium text-[#FFF8F0] transition hover:border-[#F2CA50] hover:bg-[#D4AF37]/15 active:scale-[0.98]"
                   >
-                    <span className="inline-flex items-center gap-2">
-                      <MessageCircle className="h-4 w-4 text-[#F2CA50]" />
-                      <span>{EVENT_CONFIG.contactPerson.title} (WhatsApp)</span>
-                    </span>
-                    <span className="text-xs text-[#F2CA50]/90">
-                      {EVENT_CONFIG.contactPerson.displayNumber}
-                    </span>
+                    <MessageCircle className="h-4 w-4 text-[#F2CA50]" />
+                    <span>{EVENT_CONFIG.contactPerson.title} (WhatsApp)</span>
                   </a>
                 </div>
               </div>
