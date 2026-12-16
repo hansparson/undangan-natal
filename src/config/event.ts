@@ -1,6 +1,6 @@
 export const EVENT_CONFIG = {
-  churchName: "GMPU Agape Mamasa",
-  churchShortName: "GMPU Agape",
+  churchName: "Gereja Masehi Protestan Umum (GMPU) Agape Mamasa",
+  churchShortName: "GMPU Agape Mamasa",
   logoUrl: "/images/logo-gereja.png",
   audioUrl: "/audio/silent-night.mp3",
 
@@ -30,7 +30,7 @@ export const EVENT_CONFIG = {
   },
 
   location: {
-    venueName: "GMPU Agape Mamasa",
+    venueName: "Gereja Masehi Protestan Umum (GMPU) Agape Mamasa",
     address: "Jemaat GMPU Agape, Kabupaten Mamasa, Sulawesi Barat",
     googleMapsEmbedUrl:
       "https://www.google.com/maps?q=-2.9472189,119.3841699&z=17&output=embed",

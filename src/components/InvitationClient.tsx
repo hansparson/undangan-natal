@@ -101,8 +101,8 @@ export default function InvitationClient() {
         }}
       >
         <div className="flex flex-col items-center gap-3 pt-12">
-          <ChurchLogo size={64} />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2CA50]">
+          <ChurchLogo size={88} />
+          <p className="max-w-xs text-[11px] font-semibold uppercase tracking-[0.18em] leading-relaxed text-[#F2CA50]">
             {EVENT_CONFIG.churchName}
           </p>
         </div>
@@ -153,9 +153,9 @@ export default function InvitationClient() {
       >
         <div className="mx-auto flex max-w-[460px] items-center justify-between border-b border-[#D4AF37]/30 bg-[#2B060C]/90 px-4 py-3 backdrop-blur-lg shadow-[0_6px_24px_rgba(18,2,5,0.55)]">
           <div className="flex items-center gap-2.5 min-w-0">
-            <ChurchLogo size={34} />
+            <ChurchLogo size={40} />
             <span className="truncate font-serif text-sm font-semibold tracking-wide text-[#FFE088]">
-              {EVENT_CONFIG.churchName}
+              {EVENT_CONFIG.churchShortName}
             </span>
           </div>
           <nav className="flex items-center gap-3.5 text-[11px] font-semibold uppercase tracking-wider text-[#FFF8F0]/85">
@@ -194,8 +194,8 @@ export default function InvitationClient() {
         {/* 1. HERO: LOGO GEREJA, SAPAAN TAMU, GAMBAR BAYI YESUS & TEMA NATAL */}
         <section className="flex flex-col items-center text-center pt-4 space-y-6">
           <RevealOnScroll className="flex flex-col items-center space-y-3">
-            <ChurchLogo size={68} />
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F2CA50]">
+            <ChurchLogo size={92} />
+            <p className="max-w-xs text-xs font-semibold uppercase tracking-[0.18em] leading-relaxed text-[#F2CA50]">
               {EVENT_CONFIG.churchName}
             </p>
           </RevealOnScroll>

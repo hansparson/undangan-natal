@@ -48,21 +48,21 @@ export default async function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: "112px",
-            height: "112px",
+            width: "144px",
+            height: "144px",
             borderRadius: "9999px",
             background: "#FFF8F0",
             border: "4px solid #D4AF37",
-            padding: "6px",
-            boxShadow: "0 0 28px rgba(242, 202, 80, 0.45)",
+            padding: "8px",
+            boxShadow: "0 0 32px rgba(242, 202, 80, 0.5)",
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={logoDataUri}
             alt={EVENT_CONFIG.churchName}
-            width={96}
-            height={96}
+            width={126}
+            height={126}
             style={{ objectFit: "contain" }}
           />
         </div>
@@ -71,12 +71,13 @@ export default async function OpenGraphImage() {
           style={{
             display: "flex",
             marginTop: 18,
-            fontSize: 22,
-            letterSpacing: "0.24em",
+            fontSize: 20,
+            letterSpacing: "0.18em",
             textTransform: "uppercase",
             color: "#F2CA50",
             fontFamily: "sans-serif",
             fontWeight: 700,
+            textAlign: "center",
           }}
         >
           {EVENT_CONFIG.churchName}

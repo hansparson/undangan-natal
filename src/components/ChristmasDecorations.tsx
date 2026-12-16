@@ -21,7 +21,7 @@ export function ChristmasStringLights({
     <div
       aria-hidden="true"
       className={`pointer-events-none fixed left-1/2 z-30 w-full max-w-[460px] -translate-x-1/2 overflow-visible transition-all duration-500 ${
-        belowHeader ? "top-[58px]" : "top-0"
+        belowHeader ? "top-[64px]" : "top-0"
       }`}
     >
       <svg
@@ -95,7 +95,7 @@ export function HangingOrnaments({
     <div
       aria-hidden="true"
       className={`pointer-events-none fixed left-1/2 z-20 flex w-full max-w-[460px] -translate-x-1/2 justify-between px-3 transition-all duration-500 ${
-        belowHeader ? "top-[58px]" : "top-0"
+        belowHeader ? "top-[64px]" : "top-0"
       }`}
     >
       {/* Left Hanging Ornaments */}
